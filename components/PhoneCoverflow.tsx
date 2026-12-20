@@ -18,26 +18,63 @@ export interface PhoneItem {
 
 const OPTIMIZABLE = /^https:\/\/([a-z0-9-]+\.supabase\.co\/storage\/|images\.unsplash\.com\/|lh3\.googleusercontent\.com\/|img\.youtube\.com\/)/;
 
-/** Phone-shaped card: dark bezel, speaker notch, screenshot cropped to the top. */
-export function PhoneFrame({ src, alt, sizes = '280px', className = '' }: { src: string | null; alt: string; sizes?: string; className?: string }) {
+/** iPhone-style status bar drawn above a real mobile screenshot. */
+function StatusBar({ bg, light }: { bg: string; light: boolean }) {
+  const c = light ? '#fff' : '#0B1020';
+  return (
+    <div className="relative z-10 flex h-[22px] shrink-0 items-center justify-between px-[16px] text-[9px] font-bold leading-none" style={{ background: bg, color: c }}>
+      <span>9:41</span>
+      <span className="flex items-center gap-[3px]" aria-hidden="true">
+        <svg width="13" height="8" viewBox="0 0 17 11" fill={c}><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="18" height="9" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke={c} opacity="0.5"/><rect x="2" y="2" width="16" height="8" rx="1.8" fill={c}/><rect x="23" y="4" width="1.6" height="4" rx="0.8" fill={c} opacity="0.5"/></svg>
+      </span>
+    </div>
+  );
+}
+
+/**
+ * Phone-shaped card: dark bezel, speaker notch, screenshot cropped to the top.
+ * Pass `statusBar` (the page's top colour) when `src` is a real mobile
+ * screenshot: the picture then sits under an iPhone status bar, shown at its
+ * own width, like a site opened on a phone.
+ */
+export function PhoneFrame({
+  src,
+  alt,
+  sizes = '280px',
+  className = '',
+  statusBar,
+  statusLight = false,
+}: {
+  src: string | null;
+  alt: string;
+  sizes?: string;
+  className?: string;
+  statusBar?: string;
+  statusLight?: boolean;
+}) {
+  const local = !!src && src.startsWith('/');
   return (
     <div className={`relative aspect-[9/19] w-full rounded-[2.4rem] bg-[#0B1020] p-[7px] shadow-[0_30px_60px_-25px_rgba(30,45,120,0.55)] ring-1 ring-black/10 ${className}`}>
-      <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary/25 via-primary-soft to-accent/25">
-        {src ? (
-          <NextImage
-            src={src}
-            alt={alt}
-            fill
-            sizes={sizes}
-            quality={70}
-            unoptimized={!OPTIMIZABLE.test(src)}
-            className="object-cover object-top"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center p-4 text-center text-sm font-bold text-primary">{alt}</div>
-        )}
+      <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary/25 via-primary-soft to-accent/25">
+        {statusBar && <StatusBar bg={statusBar} light={statusLight} />}
+        <div className="relative flex-1">
+          {src ? (
+            <NextImage
+              src={src}
+              alt={alt}
+              fill
+              sizes={sizes}
+              quality={local ? 85 : 70}
+              unoptimized={!local && !OPTIMIZABLE.test(src)}
+              className="object-cover object-top"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center p-4 text-center text-sm font-bold text-primary">{alt}</div>
+          )}
+        </div>
       </div>
-      <span className="pointer-events-none absolute left-1/2 top-[11px] h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-[#0B1020]" />
+      <span className="pointer-events-none absolute left-1/2 top-[11px] z-20 h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-[#0B1020]" />
     </div>
   );
 }

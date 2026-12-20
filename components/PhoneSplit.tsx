@@ -6,26 +6,29 @@ import { PhoneFrame, type PhoneItem } from './PhoneCoverflow';
 
 /**
  * Split feature band: headline and call to action on the left, two tilted
- * phones on the right. Phones use the first two portfolio screenshots and
- * fall back to a branded placeholder when there are none.
+ * phones on the right showing real mobile screenshots (390 px wide, iPhone
+ * size) of client sites, so they read like the site opened on a phone.
+ * To change them, replace the files in public/phone-screens.
  */
+const SCREENS = [
+  { src: '/phone-screens/sole-ingredient.webp', alt: 'The Sole Ingredient Catering website on a phone', bar: '#211616', light: true },
+  { src: '/phone-screens/grammys-world-of-joy.webp', alt: "Grammy's World of Joy website on a phone", bar: '#bee7e7', light: false },
+];
+
 export default function PhoneSplit({
-  items,
   primaryHref = '/services',
   primaryLabel = 'View Services',
   secondaryHref = '/skills/portfolio',
   secondaryLabel = 'See My Work',
 }: {
-  items: PhoneItem[];
+  /** Kept for callers; the phones now use the fixed screenshots above. */
+  items?: PhoneItem[];
   primaryHref?: string;
   primaryLabel?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
 }) {
-  const a = items?.[0];
-  const b = items?.[1] ?? items?.[0];
-  const pa = a ? a.thumbnail_url || a.image_url : null;
-  const pb = b ? b.thumbnail_url || b.image_url : null;
+  const [a, b] = SCREENS;
 
   return (
     <section className="py-16 sm:py-24 bg-surface-2/60 relative overflow-hidden">
@@ -66,14 +69,14 @@ export default function PhoneSplit({
           <div className="absolute left-1/2 top-1/2 w-[170px] sm:w-[220px] -translate-x-[88%] -translate-y-[46%]">
             <Reveal y={40}>
               <div style={{ transform: 'rotate(-9deg)' }}>
-                <PhoneFrame src={pa} alt={a?.title || 'Project'} sizes="(max-width: 640px) 170px, 220px" />
+                <PhoneFrame src={a.src} alt={a.alt} statusBar={a.bar} statusLight={a.light} sizes="(max-width: 640px) 170px, 220px" />
               </div>
             </Reveal>
           </div>
           <div className="absolute left-1/2 top-1/2 w-[170px] sm:w-[220px] -translate-x-[8%] -translate-y-[56%]">
             <Reveal y={60} delay={0.12}>
               <div style={{ transform: 'rotate(7deg)' }}>
-                <PhoneFrame src={pb} alt={b?.title || 'Project'} sizes="(max-width: 640px) 170px, 220px" />
+                <PhoneFrame src={b.src} alt={b.alt} statusBar={b.bar} statusLight={b.light} sizes="(max-width: 640px) 170px, 220px" />
               </div>
             </Reveal>
           </div>
