@@ -581,7 +581,7 @@ export default function ResumePage() {
   const [expandedExp, setExpandedExp] = useState<string | null>(null);
   const [expandedEdu, setExpandedEdu] = useState<string | null>(null);
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
-  const [resumePdfLink, setResumePdfLink] = useState<string>('https://drive.usercontent.google.com/u/0/uc?id=1D5RuRCHvdkI-u-sWTo8BOCiXh_PwDWe9&export=download');
+  const [resumePdfLink, setResumePdfLink] = useState<string>('https://oemxzmnvvjiukejxktby.supabase.co/storage/v1/object/public/images/resume/neaz-md-morshed-resume-2026.pdf?download=Neaz-Md-Morshed-Resume-2026.pdf');
 
   const [personalInfo, setPersonalInfo] = useState({
     name: "NEAZ MD. MORSHED",
