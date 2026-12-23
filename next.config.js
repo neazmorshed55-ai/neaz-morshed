@@ -2,6 +2,18 @@
 const nextConfig = {
   // SEO: Remove trailing slashes for canonical URLs (site.com/blog not site.com/blog/)
   trailingSlash: false,
+  // DigiCoup subdomain: digicoupbd.neazmdmorshed.com serves the static page in public/digicoup
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: '/:path*',
+          has: [{ type: 'host', value: 'digicoupbd.neazmdmorshed.com' }],
+          destination: '/digicoup/index.html',
+        },
+      ],
+    };
+  },
   images: {
     remotePatterns: [
       {
