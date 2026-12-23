@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DigiCoup | Team of AI Agents</title>
+<meta name="description" content="DigiCoup is a team of AI agents. We build custom AI agent teams that run research, sales, support, content and operations for your business — 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#03032b;
+    --navy2:#0b0d52;
+    --purple:#7c4dff;
+    --purple-d:#6a3df0;
+    --purple-bg:#8a5cf6;
+    --lav:#f1f4fd;
+    --text:#3d3d3d;
+    --red:#e3342f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Raleway',sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  header{position:fixed;top:0;left:0;right:0;height:92px;background:var(--navy);z-index:50}
+  header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;max-width:1180px}
+  .logo{display:flex;flex-direction:column;line-height:1}
+  .logo img{height:62px;width:auto;display:block}
+  .logo-text{font-family:'Raleway';font-weight:800;font-size:34px;color:#fff;letter-spacing:-1px}
+  .logo-text b{color:var(--red)}
+  .logo small{font-size:11px;color:#fff;letter-spacing:2px;margin-top:4px}
+  nav ul{list-style:none;display:flex;gap:64px}
+  nav a{color:#fff;font-weight:700;font-size:15px;transition:color .2s}
+  nav a:hover,nav a.active{color:#a98bff}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+  /* ---------- Side dots ---------- */
+  .dots{position:fixed;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:40}
+  .dots a{width:12px;height:12px;border:2px solid #fff;border-radius:50%;display:block;mix-blend-mode:difference}
+  .dots a.on{background:#fff}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding-top:92px;background:var(--navy2);overflow:hidden;color:#fff}
+  .hero .bg{position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 18% 30%, rgba(120,140,255,.35) 0 6%, transparent 18%),
+      radial-gradient(circle at 70% 22%, rgba(255,255,255,.18) 0 4%, transparent 12%),
+      radial-gradient(circle at 85% 65%, rgba(200,90,160,.30) 0 5%, transparent 16%),
+      radial-gradient(circle at 35% 75%, rgba(90,120,255,.25) 0 7%, transparent 20%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 60px, rgba(0,0,0,.08) 60px 140px),
+      linear-gradient(180deg,#151a5c 0%,#0d1150 60%,#0b0d52 100%);
+    filter:blur(14px);transform:scale(1.1)}
+  .hero .bg::after{content:"";position:absolute;inset:0;background:rgba(10,12,70,.45)}
+  .hero-inner{position:relative;text-align:center;padding:110px 20px 60px}
+  .hero h1{font-size:64px;font-weight:700;line-height:1.2;margin-bottom:34px}
+  .hero p{max-width:660px;margin:0 auto;font-size:18px;line-height:1.5;font-weight:500}
+  .hero .tag{display:inline-block;margin-bottom:22px;padding:7px 18px;border:1px solid rgba(255,255,255,.5);border-radius:30px;font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:600}
+
+  /* banner slider */
+  .banner{position:relative;max-width:980px;margin:40px auto 0;background:var(--navy);border-top:22px solid #0f1f6b}
+  .slides{position:relative;height:330px;overflow:hidden}
+  .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 50px;opacity:0;transition:opacity .8s}
+  .slide.on{opacity:1}
+  .slide .copy{font-family:'Oswald',sans-serif;font-weight:700;font-size:38px;line-height:1.35;text-transform:uppercase;letter-spacing:1px;text-align:center}
+  .slide .copy .r{color:var(--red)}
+  .slide .copy small{display:block;font-size:18px;color:#c9c9ff;margin-top:18px;letter-spacing:2px}
+  .slide svg{flex-shrink:0}
+  .banner .arrow{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:44px;cursor:pointer;opacity:.7;padding:10px}
+  .banner .arrow.l{left:4px}.banner .arrow.r{right:4px}
+  .banner-foot{background:#0f1f6b;display:flex;justify-content:space-between;align-items:center;padding:26px 50px}
+  .banner-foot .tl{font-family:'Oswald';font-size:24px;position:relative;padding-top:14px}
+  .banner-foot .tl::before{content:"";position:absolute;top:0;left:0;width:90px;height:3px;background:var(--red)}
+  .banner-foot .lg{font-weight:800;font-size:30px;letter-spacing:-1px}
+  .banner-foot .lg b{color:var(--red)}
+  .banner-gap{height:46px;background:#fff;margin-top:-1px}
+
+  /* ---------- Three columns ---------- */
+  .cols{padding:70px 0 80px}
+  .cols .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:46px;max-width:1080px}
+  .col{text-align:center}
+  .col .ic{height:48px;margin-bottom:18px;display:flex;justify-content:center;align-items:center}
+  .col h3{color:var(--purple-d);font-size:21px;font-weight:700;margin-bottom:22px;line-height:1.25}
+  .col p,.col li{font-size:15.5px;line-height:1.75;color:#555}
+  .col.left p{text-align:left}
+  .col ul{list-style:none;text-align:left;margin-top:14px}
+
+  /* ---------- Agents ---------- */
+  .agents{background:#fff;padding:20px 0 90px}
+  .sec-title{text-align:center;font-size:42px;font-weight:700;color:#2b2b2b;margin-bottom:14px}
+  .sec-sub{text-align:center;max-width:640px;margin:0 auto 50px;line-height:1.7;color:#666}
+  .agent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1080px;margin:0 auto;padding:0 20px}
+  .agent{background:var(--lav);border-radius:14px;padding:30px 26px;position:relative;transition:transform .25s, box-shadow .25s}
+  .agent:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(124,77,255,.18)}
+  .agent .av{width:58px;height:58px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .agent h4{font-size:19px;color:#222;margin-bottom:6px}
+  .agent .role{font-size:13px;color:var(--purple-d);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+  .agent p{font-size:15px;line-height:1.65;color:#555}
+  .agent .live{position:absolute;top:22px;right:22px;font-size:12px;font-weight:700;color:#18a058;display:flex;align-items:center;gap:6px}
+  .agent .live i{width:8px;height:8px;border-radius:50%;background:#18a058;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(24,160,88,.6)}100%{box-shadow:0 0 0 9px rgba(24,160,88,0)}}
+
+  /* ---------- Let's talk ---------- */
+  .talk{background:var(--lav);padding:90px 0 40px}
+  .talk h2{text-align:center;font-size:46px;font-weight:700;color:#2b2b2b;margin-bottom:60px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;max-width:980px;margin:0 auto;padding:0 40px 70px}
+  .split h3{font-size:42px;font-weight:700;color:#2b2b2b;line-height:1.2;margin-bottom:20px}
+  .split p{font-size:15.5px;line-height:1.75;color:#555;max-width:340px}
+  .split a.more{text-decoration:underline;color:#333;font-size:15px;display:inline-block;margin-top:6px}
+  .ill{position:relative;height:340px}
+  .card{position:absolute;background:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(60,60,140,.07)}
+
+  /* ---------- Quote band ---------- */
+  .quote{position:relative;background:var(--purple-bg);color:#fff;text-align:center;padding:90px 20px 70px;overflow:hidden}
+  .quote .src{font-size:17px;font-weight:500;margin-bottom:10px}
+  .quote .ln{width:56px;height:1px;background:#fff;margin:0 auto 34px;opacity:.8}
+  .quote blockquote{font-size:52px;font-weight:700;line-height:1.3;max-width:760px;margin:0 auto}
+  .quote .qs{position:relative;min-height:150px}
+  .quote .q{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+  .quote .q.on{opacity:1;position:relative}
+  .quote .qd{margin-top:40px;display:flex;gap:8px;justify-content:center}
+  .quote .qd span{width:8px;height:8px;border-radius:50%;border:1px solid #fff;cursor:pointer}
+  .quote .qd span.on{background:#fff}
+  .deco{position:absolute;opacity:.35}
+
+  /* ---------- Logos ---------- */
+  .logos{padding:56px 20px}
+  .logos .row{display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:30px;max-width:1080px;margin:0 auto}
+  .chip{color:var(--purple);font-weight:800;font-size:22px;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+  .chip .bx{border:3px solid var(--purple);padding:4px 10px;border-radius:6px;font-size:18px}
+  .chip .ci{width:64px;height:64px;border:3px solid var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .chip .hx{width:62px;height:62px;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+
+  /* ---------- Demo / Contact ---------- */
+  .contact{position:relative;color:#fff;overflow:hidden}
+  .contact .bg{position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 25% 30%, rgba(255,255,255,.10) 0 8%, transparent 22%),
+      radial-gradient(circle at 75% 45%, rgba(220,90,140,.22) 0 6%, transparent 18%),
+      radial-gradient(circle at 55% 80%, rgba(120,150,255,.22) 0 9%, transparent 24%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 80px, rgba(0,0,0,.08) 80px 170px),
+      linear-gradient(180deg,#22285f,#141a5a);
+    filter:blur(16px);transform:scale(1.1)}
+  .contact .bg::after{content:"";position:absolute;inset:0;background:rgba(14,18,80,.55)}
+  .contact .inner{position:relative;max-width:820px;margin:0 auto;padding:90px 20px 40px}
+  .kicker{display:flex;align-items:center;gap:10px;color:#a98bff;font-weight:700;font-size:16px;margin-bottom:18px}
+  .kicker i{width:16px;height:16px;border:3px solid #a98bff;border-radius:50%}
+  .contact h2{font-size:38px;font-weight:700;line-height:1.3;margin-bottom:16px}
+  .contact .note{font-size:15px;line-height:1.7;opacity:.9;margin-bottom:46px;max-width:620px}
+  form{max-width:660px;margin:0 auto}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  input,textarea,select{width:100%;border:1px solid #ddd;background:#fff;padding:12px 12px;font-family:inherit;font-size:14px;color:#333;outline:none}
+  textarea{height:150px;resize:vertical;margin-bottom:12px}
+  input:focus,textarea:focus{border-color:var(--purple)}
+  .btn{display:block;width:70%;margin:0 auto;background:var(--purple);color:#fff;border:0;border-radius:30px;padding:12px;font-weight:700;font-family:inherit;font-size:15px;cursor:pointer;transition:background .2s}
+  .btn:hover{background:var(--purple-d)}
+  .sent{text-align:center;margin-top:14px;font-size:14px;min-height:20px}
+  .info{display:grid;grid-template-columns:repeat(3,1fr);margin-top:70px;text-align:center;font-size:15px;line-height:1.9}
+  .info div{padding:0 16px}
+  .info div+div{border-left:2px solid var(--purple)}
+  footer{position:relative;background:var(--navy2);color:#fff;text-align:center;padding:24px 20px 28px}
+  .soc{display:flex;gap:18px;justify-content:center;margin-bottom:12px}
+  .soc svg{width:20px;height:20px;fill:#fff}
+  footer p{color:#a98bff;font-size:13px}
+
+  /* ---------- Floating ---------- */
+  .chat{position:fixed;left:20px;bottom:0;background:var(--purple);color:#fff;font-size:18px;font-weight:500;padding:16px 56px;border-radius:12px 12px 0 0;z-index:60;box-shadow:0 -4px 20px rgba(0,0,0,.15)}
+  .top{position:fixed;right:24px;bottom:22px;width:46px;height:46px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s, transform .8s}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    nav ul{gap:28px}
+    .cols .wrap,.agent-grid{grid-template-columns:1fr 1fr}
+    .slide{padding:0 24px}.slide svg{width:170px}
+    .slide .copy{font-size:28px}
+  }
+  @media (max-width:680px){
+    header{height:76px}
+    .logo img{height:48px}
+    .burger{display:block}
+    nav ul{display:none;position:absolute;top:76px;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;padding:10px 0}
+    nav ul.open{display:flex}
+    nav li a{display:block;padding:14px 24px}
+    .hero{padding-top:76px}
+    .hero h1{font-size:40px}
+    .hero p{font-size:16px}
+    .slides{height:300px}
+    .slide{justify-content:center}.slide svg{display:none}
+    .slide .copy{font-size:24px}
+    .banner-foot{padding:20px}
+    .banner-foot .tl{font-size:17px}.banner-foot .lg{font-size:22px}
+    .cols .wrap,.agent-grid,.split{grid-template-columns:1fr}
+    .split{padding:0 20px 50px}
+    .talk h2,.sec-title{font-size:32px}
+    .split h3{font-size:32px}
+    .quote blockquote{font-size:32px}
+    .two,.info{grid-template-columns:1fr}
+    .info div+div{border-left:0;border-top:2px solid var(--purple);padding-top:10px;margin-top:10px}
+    .dots{display:none}
+    .chat{padding:12px 30px;font-size:15px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="wrap">
+    <a href="#home" class="logo" aria-label="DigiCoup home">
+      <img src="https://static.wixstatic.com/media/04f32e_9319f8e6bd6240f293591ec27ecd5f69~mv2.png" alt="DigiCoup - Your Vision Our Innovation"
+           onerror="this.outerHTML='<span class=&quot;logo-text&quot;>DIGIC<b>O</b>UP</span><small>Your Vision Our Innovation</small>'">
+    </a>
+    <nav>
+      <button class="burger" aria-label="Menu" onclick="document.querySelector('nav ul').classList.toggle('open')">&#9776;</button>
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="dots">
+  <a href="#home" class="on" aria-label="Home"></a>
+  <a href="#services" aria-label="Services"></a>
+  <a href="#team" aria-label="Our Team"></a>
+  <a href="#about" aria-label="About"></a>
+  <a href="#contact" aria-label="Contact"></a>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="bg"></div>
+  <div class="hero-inner">
+    <span class="tag">Team of AI Agents</span>
+    <h1>Your Vision<br>Our Innovation</h1>
+    <p>DigiCoup is a team of AI agents. We design, train and deploy custom AI agent teams that work together inside your business — handling research, sales, customer support, content and operations around the clock, so your people can focus on what matters.</p>
+  </div>
+
+  <div class="banner">
+    <div class="slides">
+      <div class="slide on">
+        <div class="copy"><span class="r">Increase value</span> for your business<br>with our team of<br><span class="r">AI agents</span><small>#WorksWhileYouSleep</small></div>
+        <svg width="230" height="230" viewBox="0 0 230 230" aria-hidden="true"><rect x="40" y="70" width="150" height="110" rx="22" fill="#fff"/><rect x="60" y="95" width="110" height="55" rx="14" fill="#0f1f6b"/><circle cx="92" cy="122" r="11" fill="#4fd1ff"/><circle cx="138" cy="122" r="11" fill="#4fd1ff"/><rect x="108" y="40" width="14" height="30" fill="#fff"/><circle cx="115" cy="36" r="12" fill="#e3342f"/><rect x="18" y="105" width="22" height="44" rx="8" fill="#7c4dff"/><rect x="190" y="105" width="22" height="44" rx="8" fill="#7c4dff"/><rect x="90" y="160" width="50" height="8" rx="4" fill="#7c4dff"/></svg>
+      </div>
+      <div class="slide">
+        <div class="copy">One brief.<br><span class="r">A full AI team</span><br>on the job<small>Research · Sales · Support · Content · Ops</small></div>
+        <svg width="250" height="230" viewBox="0 0 250 230" aria-hidden="true"><g stroke="#7c4dff" stroke-width="4"><line x1="125" y1="70" x2="50" y2="160"/><line x1="125" y1="70" x2="125" y2="170"/><line x1="125" y1="70" x2="200" y2="160"/></g><circle cx="125" cy="60" r="34" fill="#e3342f"/><text x="125" y="67" text-anchor="middle" font-family="Oswald" font-size="20" fill="#fff">LEAD</text><circle cx="50" cy="170" r="28" fill="#fff"/><circle cx="125" cy="180" r="28" fill="#fff"/><circle cx="200" cy="170" r="28" fill="#fff"/><circle cx="50" cy="170" r="10" fill="#7c4dff"/><circle cx="125" cy="180" r="10" fill="#7c4dff"/><circle cx="200" cy="170" r="10" fill="#7c4dff"/></svg>
+      </div>
+      <div class="slide">
+        <div class="copy"><span class="r">24/7</span> automation<br>built for <span class="r">real</span><br>business results<small>n8n · OpenAI · Claude · CRM</small></div>
+        <svg width="240" height="220" viewBox="0 0 240 220" aria-hidden="true"><rect x="20" y="20" width="200" height="170" rx="10" fill="#fff"/><polyline points="40,160 85,120 120,135 160,80 200,55" fill="none" stroke="#4fb6ff" stroke-width="6" stroke-linejoin="round"/><g fill="#4fb6ff"><circle cx="85" cy="120" r="7"/><circle cx="120" cy="135" r="7"/><circle cx="160" cy="80" r="7"/><circle cx="200" cy="55" r="7"/></g></svg>
+      </div>
+      <button class="arrow l" aria-label="Previous slide" onclick="slide(-1)">&#8249;</button>
+      <button class="arrow r" aria-label="Next slide" onclick="slide(1)">&#8250;</button>
+    </div>
+    <div class="banner-foot">
+      <div class="tl">Your Vision Our Innovation</div>
+      <div class="lg">DIGIC<b>O</b>UP</div>
+    </div>
+  </div>
+  <div class="banner-gap"></div>
+</section>
+
+<!-- Three columns -->
+<section class="cols" id="services">
+  <div class="wrap">
+    <div class="col reveal">
+      <div class="ic"><svg width="40" height="40" viewBox="0 0 40 40"><g stroke="#7c4dff" stroke-width="8" stroke-linecap="round"><line x1="8" y1="8" x2="16" y2="16"/><line x1="32" y1="8" x2="24" y2="16"/><line x1="8" y1="32" x2="16" y2="24"/><line x1="32" y1="32" x2="24" y2="24"/></g></svg></div>
+      <h3>Our Story</h3>
+      <p>DigiCoup started as a digital services team and grew into a team of AI agents. Today we build AI agent teams that transform how your business works — AI consulting, workflow automation, lead generation, customer support, CRM management, web development, video production, graphics, writing, SEO and SMM, all powered by agents that collaborate like a real team.</p>
+    </div>
+    <div class="col reveal">
+      <div class="ic"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="16" fill="none" stroke="#7c4dff" stroke-width="7"/></svg></div>
+      <h3>Dream Big<br>Inspire the World</h3>
+      <p style="text-align:left">We map your business processes and design an AI agent team around your goals. Every agent has a clear role, the right tools and a human in the loop. As part of our process:</p>
+      <ul>
+        <li>◎ We listen to your needs and plan your AI strategy</li>
+        <li>◎ We map tasks to specialised AI agents</li>
+        <li>◎ We build and connect them to your tools</li>
+        <li>◎ We monitor, improve and deliver measurable results</li>
+      </ul>
+    </div>
+    <div class="col reveal">
+      <div class="ic"><svg width="40" height="40" viewBox="0 0 40 40"><g stroke="#7c4dff" stroke-width="7"><line x1="20" y1="4" x2="20" y2="36"/><line x1="4" y1="20" x2="36" y2="20"/></g></svg></div>
+      <h3>Request a quote</h3>
+      <p>Whether you need a single AI assistant, a full multi-agent team, ongoing maintenance, or guidance on where AI fits in your business, we can help you move away from repetitive manual work and give your team an always-on digital workforce.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Agents -->
+<section class="agents" id="team">
+  <h2 class="sec-title reveal">Meet Our AI Agent Team</h2>
+  <p class="sec-sub reveal">Each DigiCoup agent is a specialist. Together they work like a coordinated team — sharing context, handing off tasks and reporting back to you.</p>
+  <div class="agent-grid">
+    <div class="agent reveal"><span class="live"><i></i>Online</span>
+      <div class="av"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg></div>
+      <h4>Research Agent</h4><div class="role">Market &amp; Data</div>
+      <p>Finds competitors, market data and insights, and turns them into clear reports for decisions.</p></div>
+    <div class="agent reveal"><span class="live"><i></i>Online</span>
+      <div class="av"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M3 17l6-6 4 4 8-8v4h2V3h-8v2h4l-6 6-4-4-8 8z"/></svg></div>
+      <h4>Sales Agent</h4><div class="role">Lead Generation</div>
+      <p>Builds lead lists, writes personalised outreach, follows up and books meetings into your calendar.</p></div>
+    <div class="agent reveal"><span class="live"><i></i>Online</span>
+      <div class="av"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16v12H7l-3 3zM7 8v2h10V8zm0 4v2h7v-2z"/></svg></div>
+      <h4>Support Agent</h4><div class="role">Customer Care</div>
+      <p>Answers customers on chat, email and social 24/7, and hands complex cases to your team.</p></div>
+    <div class="agent reveal"><span class="live"><i></i>Online</span>
+      <div class="av"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M3 17.3V21h3.7L17.8 9.9l-3.7-3.7zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7z"/></svg></div>
+      <h4>Content Agent</h4><div class="role">Social &amp; SEO</div>
+      <p>Plans, writes and schedules posts, blogs, scripts and SEO content in your brand voice.</p></div>
+    <div class="agent reveal"><span class="live"><i></i>Online</span>
+      <div class="av"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.4-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></div>
+      <h4>Operations Agent</h4><div class="role">Admin &amp; Automation</div>
+      <p>Runs your back office — data entry, CRM updates, invoices, scheduling and daily reports.</p></div>
+    <div class="agent reveal"><span class="live"><i></i>Online</span>
+      <div class="av"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4zM19 16l1 2.5 2.5 1-2.5 1L19 23l-1-2.5-2.5-1 2.5-1z"/></svg></div>
+      <h4>Manager Agent</h4><div class="role">Team Lead</div>
+      <p>Coordinates every agent, assigns tasks, checks quality and sends you one simple progress update.</p></div>
+  </div>
+</section>
+
+<!-- Let's talk -->
+<section class="talk" id="about">
+  <h2 class="reveal">Let's talk about</h2>
+  <div class="split">
+    <div class="ill reveal" aria-hidden="true">
+      <div class="card" style="left:0;top:0;width:200px;height:170px;display:flex;align-items:center;justify-content:center">
+        <svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="56" fill="none" stroke="#e1e6fa" stroke-width="10"/><circle cx="70" cy="70" r="56" fill="none" stroke="#7c4dff" stroke-width="10" stroke-dasharray="260 352" stroke-linecap="round" transform="rotate(100 70 70)"/><rect x="40" y="62" width="60" height="5" rx="2" fill="#c9cfe8"/><rect x="48" y="74" width="44" height="5" rx="2" fill="#c9cfe8"/></svg>
+      </div>
+      <div class="card" style="left:110px;top:150px;width:240px;height:190px;display:flex;align-items:flex-end;justify-content:center;gap:9px;padding:24px">
+        <span style="width:8px;height:110px;background:#d9ddf5;position:relative;display:block"><i style="position:absolute;bottom:0;left:0;right:0;height:60%;background:#7c4dff"></i></span>
+        <span style="width:8px;height:110px;background:#d9ddf5;position:relative;display:block"><i style="position:absolute;bottom:0;left:0;right:0;height:75%;background:#7c4dff"></i></span>
+        <span style="width:8px;height:110px;background:#d9ddf5;position:relative;display:block"><i style="position:absolute;bottom:0;left:0;right:0;height:50%;background:#7c4dff"></i></span>
+        <span style="width:8px;height:110px;background:#d9ddf5;position:relative;display:block"><i style="position:absolute;bottom:0;left:0;right:0;height:85%;background:#7c4dff"></i></span>
+        <span style="width:8px;height:110px;background:#d9ddf5;position:relative;display:block"><i style="position:absolute;bottom:0;left:0;right:0;height:65%;background:#7c4dff"></i></span>
+        <span style="width:8px;height:110px;background:#d9ddf5;position:relative;display:block"><i style="position:absolute;bottom:0;left:0;right:0;height:90%;background:#7c4dff"></i></span>
+        <span style="width:8px;height:110px;background:#d9ddf5;position:relative;display:block"><i style="position:absolute;bottom:0;left:0;right:0;height:45%;background:#7c4dff"></i></span>
+        <span style="width:8px;height:110px;background:#d9ddf5;position:relative;display:block"><i style="position:absolute;bottom:0;left:0;right:0;height:70%;background:#7c4dff"></i></span>
+        <span style="width:8px;height:110px;background:#d9ddf5;position:relative;display:block"><i style="position:absolute;bottom:0;left:0;right:0;height:95%;background:#7c4dff"></i></span>
+      </div>
+      <svg style="position:absolute;left:210px;top:118px" width="26" height="26" viewBox="0 0 26 26"><g stroke="#7c4dff" stroke-width="5" stroke-linecap="round"><line x1="5" y1="5" x2="10" y2="10"/><line x1="21" y1="5" x2="16" y2="10"/><line x1="5" y1="21" x2="10" y2="16"/><line x1="21" y1="21" x2="16" y2="16"/></g></svg>
+      <svg style="position:absolute;left:48px;top:240px" width="40" height="40" viewBox="0 0 40 40"><line x1="8" y1="32" x2="32" y2="8" stroke="#7c4dff" stroke-width="4"/><circle cx="8" cy="32" r="5" fill="#fff" stroke="#7c4dff" stroke-width="3"/><circle cx="32" cy="8" r="5" fill="#fff" stroke="#7c4dff" stroke-width="3"/></svg>
+    </div>
+    <div class="reveal">
+      <h3>AI agent<br>teams</h3>
+      <p>Get a competitive advantage by putting AI agents to work on your everyday tasks. Make smarter decisions, cut costs, increase ROI and scale without hiring for every role.</p>
+      <a href="#contact" class="more">Find out more.</a>
+    </div>
+  </div>
+  <div class="split">
+    <div class="reveal">
+      <h3>What We<br>believe in</h3>
+      <p>We believe in smart work with less effort. Let AI agents handle the repetitive work, while people focus on ideas, relationships and growth.</p>
+    </div>
+    <div class="ill reveal" aria-hidden="true" style="height:300px">
+      <svg style="position:absolute;left:-10px;top:-6px" width="50" height="50" viewBox="0 0 50 50"><g stroke="#7c4dff" stroke-width="4" stroke-linecap="round"><line x1="30" y1="6" x2="30" y2="26"/><line x1="20" y1="16" x2="40" y2="16"/><line x1="4" y1="30" x2="10" y2="36"/><line x1="18" y1="30" x2="12" y2="36"/><line x1="4" y1="44" x2="10" y2="38"/><line x1="18" y1="44" x2="12" y2="38"/></g></svg>
+      <div class="card" style="left:30px;top:20px;width:290px;height:270px;padding:22px">
+        <div style="width:60px;height:5px;background:#c9cfe8;margin-bottom:8px"></div>
+        <div style="width:40px;height:5px;background:#c9cfe8"></div>
+        <svg width="246" height="110" viewBox="0 0 246 110" style="margin:6px 0"><line x1="0" y1="96" x2="246" y2="96" stroke="#e1e6fa" stroke-width="3"/><polyline points="6,96 30,60 70,56 100,30 140,32 170,14" fill="none" stroke="#b39bff" stroke-width="4"/><g fill="#fff" stroke="#8a5cf6" stroke-width="4"><circle cx="6" cy="96" r="4"/><circle cx="30" cy="60" r="4"/><circle cx="70" cy="56" r="4"/><circle cx="100" cy="30" r="4"/><circle cx="140" cy="32" r="4"/><circle cx="170" cy="14" r="4"/></g></svg>
+        <div style="display:flex;align-items:center;gap:14px;margin:10px 0"><i style="width:14px;height:14px;border-radius:50%;background:#8a5cf6"></i><span style="flex:1;height:4px;background:#d9ddf5"></span></div>
+        <div style="display:flex;align-items:center;gap:14px;margin:14px 0"><i style="width:14px;height:14px;border-radius:50%;background:#8a5cf6"></i><span style="flex:1;height:4px;background:#d9ddf5"></span></div>
+        <div style="display:flex;align-items:center;gap:14px;margin:14px 0"><i style="width:14px;height:14px;border-radius:50%;background:#8a5cf6"></i><span style="flex:1;height:4px;background:#d9ddf5"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote band -->
+<section class="quote">
+  <svg class="deco" style="left:12%;top:30px" width="40" height="40"><circle cx="20" cy="20" r="14" fill="none" stroke="#fff" stroke-width="4"/></svg>
+  <svg class="deco" style="left:6%;top:130px" width="50" height="50"><line x1="10" y1="10" x2="40" y2="40" stroke="#fff" stroke-width="4"/><circle cx="10" cy="10" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="40" cy="40" r="6" fill="none" stroke="#fff" stroke-width="3"/></svg>
+  <svg class="deco" style="left:14%;bottom:40px" width="90" height="90"><path d="M70 30 A35 35 0 1 0 60 75" fill="none" stroke="#fff" stroke-width="4"/><circle cx="70" cy="30" r="5" fill="none" stroke="#fff" stroke-width="3"/></svg>
+  <svg class="deco" style="right:16%;top:30px" width="40" height="40"><circle cx="20" cy="20" r="14" fill="none" stroke="#fff" stroke-width="4"/></svg>
+  <svg class="deco" style="right:26%;top:60px" width="50" height="50"><line x1="10" y1="10" x2="40" y2="40" stroke="#fff" stroke-width="4"/><circle cx="10" cy="10" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="40" cy="40" r="6" fill="none" stroke="#fff" stroke-width="3"/></svg>
+  <svg class="deco" style="right:12%;top:120px" width="90" height="90"><path d="M20 20 A35 35 0 1 1 20 70" fill="none" stroke="#fff" stroke-width="4"/></svg>
+  <svg class="deco" style="right:24%;bottom:30px" width="30" height="30"><circle cx="15" cy="15" r="10" fill="none" stroke="#fff" stroke-width="3"/></svg>
+
+  <div class="qs">
+    <div class="q on"><div class="src">Our Promise</div><div class="ln"></div><blockquote>"A full team that<br>never sleeps"</blockquote></div>
+    <div class="q"><div class="src">How We Work</div><div class="ln"></div><blockquote>"AI agents do the work,<br>you make the calls"</blockquote></div>
+  </div>
+  <div class="qd"><span class="on" data-i="0"></span><span data-i="1"></span></div>
+</section>
+
+<!-- Logos / tools -->
+<section class="logos" aria-label="Tools we build with">
+  <div class="row">
+    <div class="chip"><span class="hx">AI</span></div>
+    <div class="chip" style="font-weight:600;font-size:26px">OPENAI</div>
+    <div class="chip"><span class="ci">n8n</span></div>
+    <div class="chip"><span class="bx">CLAUDE</span></div>
+    <div class="chip" style="font-weight:600;font-size:24px">HUBSPOT</div>
+    <div class="chip"><span class="bx">ZAPIER</span></div>
+  </div>
+</section>
+
+<!-- Demo + Contact -->
+<section class="contact" id="contact">
+  <div class="bg"></div>
+  <div class="inner">
+    <div class="kicker"><i></i>Request demo</div>
+    <h2>Upload your project brief here.<br>Get your own AI agent team.</h2>
+    <p class="note">Tell us about your business and the work you want to automate. We will suggest the right AI agents and show you a live demo. Everything you send is kept confidential.</p>
+
+    <form id="cform">
+      <div class="two">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+      </div>
+      <textarea name="message" placeholder="Type your message here..." required></textarea>
+      <button class="btn" type="submit">Submit</button>
+      <div class="sent" id="sent"></div>
+    </form>
+
+    <div class="info">
+      <div>digicoupbd.neazmdmorshed.com</div>
+      <div>Tel: <a href="tel:+8801775939996">+8801775939996</a></div>
+      <div>Bashundhara R/A, Dhaka-1229</div>
+    </div>
+  </div>
+  <footer>
+    <div class="soc">
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1 1-1h2V1h-3c-3.3 0-4 2.4-4 4v3H8v4h2v11h4V12h3l.5-4z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2 9h4v12H2zm7 0h4v1.7C13.6 9.7 14.9 9 16.6 9 20 9 22 11 22 15v6h-4v-5.5c0-1.8-.6-2.8-2.1-2.8-1.6 0-2.4 1.1-2.4 2.8V21H9z"/></svg></a>
+      <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18 2h3.3l-7.2 8.3L22.6 22H16l-5.2-6.8L4.9 22H1.6l7.7-8.8L1.2 2H8l4.7 6.2zm-1.2 18h1.8L7.3 3.9H5.3z"/></svg></a>
+    </div>
+    <p>© <span id="yr">2026</span> by DigiCoup. Team of AI Agents.</p>
+  </footer>
+</section>
+
+<a class="chat" href="https://wa.me/8801775939996" target="_blank" rel="noopener">Let's Chat!</a>
+<a class="top" href="#home" aria-label="Back to top"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 15l8-8 8 8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+<script>
+  // Banner slider
+  let si=0; const slides=document.querySelectorAll('.slide');
+  function slide(d){slides[si].classList.remove('on');si=(si+d+slides.length)%slides.length;slides[si].classList.add('on')}
+  setInterval(()=>slide(1),5000);
+
+  // Quote slider
+  const qs=document.querySelectorAll('.q'), qd=document.querySelectorAll('.qd span'); let qi=0;
+  function showQ(i){qs[qi].classList.remove('on');qd[qi].classList.remove('on');qi=i;qs[qi].classList.add('on');qd[qi].classList.add('on')}
+  qd.forEach(s=>s.onclick=()=>showQ(+s.dataset.i));
+  setInterval(()=>showQ((qi+1)%qs.length),6000);
+
+  // Reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Active nav + side dots
+  const ids=['home','services','team','about','contact'];
+  const navA=document.querySelectorAll('nav a'), dots=document.querySelectorAll('.dots a');
+  addEventListener('scroll',()=>{
+    let cur='home';
+    ids.forEach(id=>{const el=document.getElementById(id); if(el.getBoundingClientRect().top<innerHeight*0.4) cur=id});
+    navA.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+    dots.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+  },{passive:true});
+  document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav ul').classList.remove('open')));
+
+  // Contact form -> opens email to DigiCoup
+  document.getElementById('cform').addEventListener('submit',e=>{
+    e.preventDefault();
+    const f=e.target;
+    const body=`Name: ${f.name.value}\nEmail: ${f.email.value}\n\n${f.message.value}`;
+    location.href='mailto:contact@neazmdmorshed.com?subject='+encodeURIComponent('DigiCoup AI Agent Team - Demo Request')+'&body='+encodeURIComponent(body);
+    document.getElementById('sent').textContent='Thanks! Your email app is opening to send the request.';
+  });
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
