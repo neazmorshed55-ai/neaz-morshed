@@ -6,8 +6,12 @@ const nextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        { source: '/services', has: [{ type: 'host', value: 'digicoupbd.neazmdmorshed.com' }], destination: '/digicoup/services.html' },
+        { source: '/our-team', has: [{ type: 'host', value: 'digicoupbd.neazmdmorshed.com' }], destination: '/digicoup/our-team.html' },
+        { source: '/contact', has: [{ type: 'host', value: 'digicoupbd.neazmdmorshed.com' }], destination: '/digicoup/contact.html' },
         {
-          source: '/:path*',
+          // every other path on the subdomain (except the page's own assets) shows the home page
+          source: '/:path((?!digicoup/).*)',
           has: [{ type: 'host', value: 'digicoupbd.neazmdmorshed.com' }],
           destination: '/digicoup/index.html',
         },
