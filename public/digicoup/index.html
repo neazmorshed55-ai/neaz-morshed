@@ -55,13 +55,15 @@
       linear-gradient(180deg,#151a5c 0%,#0d1150 60%,#0b0d52 100%);
     filter:blur(14px);transform:scale(1.1)}
   .hero .bg::after{content:"";position:absolute;inset:0;background:rgba(10,12,70,.45)}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px) saturate(.9);transform:scale(1.04)}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,82,.72),rgba(11,13,82,.62) 55%,rgba(11,13,82,.85))}
   .hero-inner{position:relative;text-align:center;padding:110px 20px 60px}
   .hero h1{font-size:64px;font-weight:700;line-height:1.2;margin-bottom:34px}
   .hero p{max-width:660px;margin:0 auto;font-size:18px;line-height:1.5;font-weight:500}
   .hero .tag{display:inline-block;margin-bottom:22px;padding:7px 18px;border:1px solid rgba(255,255,255,.5);border-radius:30px;font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:600}
 
   /* banner slider */
-  .banner{position:relative;max-width:980px;margin:40px auto 0;background:var(--navy);border-top:22px solid #0f1f6b}
+  .banner{position:relative;z-index:1;max-width:980px;margin:40px auto 0;background:var(--navy);border-top:22px solid #0f1f6b}
   .slides{position:relative;height:330px;overflow:hidden}
   .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 50px;opacity:0;transition:opacity .8s}
   .slide.on{opacity:1}
@@ -76,7 +78,7 @@
   .banner-foot .tl::before{content:"";position:absolute;top:0;left:0;width:90px;height:3px;background:var(--red)}
   .banner-foot .lg{font-weight:800;font-size:30px;letter-spacing:-1px}
   .banner-foot .lg b{color:var(--red)}
-  .banner-gap{height:46px;background:#fff;margin-top:-1px}
+  .banner-gap{position:relative;z-index:1;height:46px;background:#fff;margin-top:-1px}
 
   /* ---------- Three columns ---------- */
   .cols{padding:70px 0 80px}
@@ -219,11 +221,11 @@
     <nav>
       <button class="burger" aria-label="Menu" onclick="document.querySelector('nav ul').classList.toggle('open')">&#9776;</button>
       <ul>
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#team">Our Team</a></li>
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/our-team">Our Team</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="/contact">Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -240,6 +242,10 @@
 <!-- Hero -->
 <section class="hero" id="home">
   <div class="bg"></div>
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/videos/853870/free-video-853870.jpg?auto=compress&w=1280" aria-hidden="true">
+    <source src="https://videos.pexels.com/video-files/853870/853870-hd_1280_720_25fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
   <div class="hero-inner">
     <span class="tag">Team of AI Agents</span>
     <h1>Your Vision<br>Our Innovation</h1>
@@ -355,7 +361,7 @@
     <div class="reveal">
       <h3>AI agent<br>teams</h3>
       <p>Get a competitive advantage by putting AI agents to work on your everyday tasks. Make smarter decisions, cut costs, increase ROI and scale without hiring for every role.</p>
-      <a href="#contact" class="more">Find out more.</a>
+      <a href="/contact" class="more">Find out more.</a>
     </div>
   </div>
   <div class="split">
@@ -432,10 +438,9 @@
   </div>
   <footer>
     <div class="soc">
-      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1 1-1h2V1h-3c-3.3 0-4 2.4-4 4v3H8v4h2v11h4V12h3l.5-4z"/></svg></a>
-      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a>
-      <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2 9h4v12H2zm7 0h4v1.7C13.6 9.7 14.9 9 16.6 9 20 9 22 11 22 15v6h-4v-5.5c0-1.8-.6-2.8-2.1-2.8-1.6 0-2.4 1.1-2.4 2.8V21H9z"/></svg></a>
-      <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18 2h3.3l-7.2 8.3L22.6 22H16l-5.2-6.8L4.9 22H1.6l7.7-8.8L1.2 2H8l4.7 6.2zm-1.2 18h1.8L7.3 3.9H5.3z"/></svg></a>
+      <a href="https://www.facebook.com/DigiCoupBD" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1 1-1h2V1h-3c-3.3 0-4 2.4-4 4v3H8v4h2v11h4V12h3l.5-4z"/></svg></a>
+      <a href="https://www.instagram.com/digicoupbd/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a>
+      <a href="https://www.linkedin.com/company/digicoupbd/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2 9h4v12H2zm7 0h4v1.7C13.6 9.7 14.9 9 16.6 9 20 9 22 11 22 15v6h-4v-5.5c0-1.8-.6-2.8-2.1-2.8-1.6 0-2.4 1.1-2.4 2.8V21H9z"/></svg></a>
     </div>
     <p>© <span id="yr">2026</span> by DigiCoup. Team of AI Agents.</p>
   </footer>
@@ -466,7 +471,7 @@
   addEventListener('scroll',()=>{
     let cur='home';
     ids.forEach(id=>{const el=document.getElementById(id); if(el.getBoundingClientRect().top<innerHeight*0.4) cur=id});
-    navA.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+    navA.forEach(a=>{const h=a.getAttribute('href');a.classList.toggle('active',(h==='/'&&cur==='home')||h==='#'+cur)});
     dots.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
   },{passive:true});
   document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav ul').classList.remove('open')));
@@ -476,7 +481,7 @@
     e.preventDefault();
     const f=e.target;
     const body=`Name: ${f.name.value}\nEmail: ${f.email.value}\n\n${f.message.value}`;
-    location.href='mailto:contact@neazmdmorshed.com?subject='+encodeURIComponent('DigiCoup AI Agent Team - Demo Request')+'&body='+encodeURIComponent(body);
+    location.href='mailto:digicoup.bd@gmail.com?subject='+encodeURIComponent('DigiCoup AI Agent Team - Demo Request')+'&body='+encodeURIComponent(body);
     document.getElementById('sent').textContent='Thanks! Your email app is opening to send the request.';
   });
   document.getElementById('yr').textContent=new Date().getFullYear();
