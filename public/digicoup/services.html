@@ -54,6 +54,28 @@
 <p><b>Our Working Area of SEO:</b></p><ul><li>Onsite SEO</li><li>Offsite SEO</li><li>Technical SEO</li></ul></div></div>
 </section>
 
+
+<section class="pf" id="portfolio">
+  <div class="pf-head reveal">
+    <h2>Our Portfolio</h2>
+    <p>Real projects delivered by the DigiCoup team, sorted by service. Click any project to see the details.</p>
+  </div>
+  <div class="pf-tabs" id="pfTabs" role="tablist" aria-label="Portfolio categories"></div>
+  <div class="pf-grid" id="pfGrid"><div class="pf-loading">Loading projects&hellip;</div></div>
+</section>
+<div class="pf-modal" id="pfModal" aria-hidden="true">
+  <div class="pf-box" role="dialog" aria-modal="true" aria-labelledby="pfmTitle">
+    <button class="pf-x" aria-label="Close" onclick="closePf()">&times;</button>
+    <div class="pf-gal" id="pfmGal"></div>
+    <div class="pf-body">
+      <div class="pf-cat" id="pfmCat"></div>
+      <h3 id="pfmTitle"></h3>
+      <div class="pf-meta" id="pfmMeta"></div>
+      <div class="pf-desc" id="pfmDesc"></div>
+      <div class="chips" id="pfmTags"></div>
+    </div>
+  </div>
+</div>
 <hr class="divider">
 <section class="testi-band">
   <div class="testi reveal" aria-roledescription="carousel" aria-label="What our clients say">
@@ -83,6 +105,54 @@
   let ti=0; const ts=document.querySelectorAll('.testi .t'), td=document.querySelectorAll('.testi .dots span');
   function showT(i){ts[ti].classList.remove('on');td[ti].classList.remove('on');ti=(i+ts.length)%ts.length;ts[ti].classList.add('on');td[ti].classList.add('on')}
   setInterval(()=>showT(ti+1),7000);
+  // ---------- Live portfolio from Supabase ----------
+  const SB='https://oemxzmnvvjiukejxktby.supabase.co/rest/v1/', SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9lbXh6bW52dmppdWtlanhrdGJ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk4MzgzMDMsImV4cCI6MjA4NTQxNDMwM30.fFYWXgpjaJYJhgSK_8mfX30s14kEJ0g8F_e00tFIh6w';
+  const sbq=q=>fetch(SB+q,{headers:{apikey:SK,Authorization:'Bearer '+SK}}).then(r=>r.json());
+  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let PF=[], SV={}, curCat='all';
+  async function loadPf(){
+    try{
+      const [svcs,items]=await Promise.all([
+        sbq('services?select=id,title,slug,order_index&is_active=eq.true&order=order_index'),
+        sbq('portfolio_items?select=id,service_id,title,description,thumbnail_url,image_url,thumbnail_alt_text,client_name,completion_date,tools_used,tags,is_featured,order_index&order=order_index')]);
+      svcs.forEach(s=>SV[s.id]=s);
+      PF=items.filter(i=>SV[i.service_id]&&(i.thumbnail_url||i.image_url))
+              .sort((a,b)=>(SV[a.service_id].order_index-SV[b.service_id].order_index)||(a.order_index-b.order_index));
+      const counts={}; PF.forEach(i=>counts[i.service_id]=(counts[i.service_id]||0)+1);
+      const tabs=document.getElementById('pfTabs');
+      tabs.innerHTML=`<button class="on" data-c="all" role="tab">All <span>${PF.length}</span></button>`+
+        svcs.filter(s=>counts[s.id]).map(s=>`<button data-c="${s.id}" role="tab">${esc(s.title)} <span>${counts[s.id]}</span></button>`).join('');
+      tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');curCat=b.dataset.c;renderPf()});
+      renderPf();
+    }catch(e){ document.getElementById('pfGrid').innerHTML='<div class="pf-loading">Portfolio could not be loaded right now.</div>' }
+  }
+  function renderPf(){
+    const list=curCat==='all'?PF:PF.filter(i=>i.service_id===curCat);
+    document.getElementById('pfGrid').innerHTML=list.map(i=>`
+      <button class="pf-card" onclick="openPf('${i.id}')">
+        <div class="pf-img"><img src="${esc(i.thumbnail_url||i.image_url)}" alt="${esc(i.thumbnail_alt_text||i.title)}" loading="lazy">${i.is_featured?'<span class="pf-feat">Featured</span>':''}</div>
+        <div class="pf-txt"><div class="pf-cat">${esc(SV[i.service_id].title)}</div><h4>${esc(i.title)}</h4>
+        <div class="pf-tags">${(i.tags||[]).slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
+      </button>`).join('');
+  }
+  async function openPf(id){
+    const i=PF.find(x=>x.id===id); if(!i) return;
+    document.getElementById('pfmCat').textContent=SV[i.service_id].title;
+    document.getElementById('pfmTitle').textContent=i.title;
+    document.getElementById('pfmMeta').innerHTML=[i.client_name&&`<span>Client: ${esc(i.client_name)}</span>`,i.completion_date&&`<span>${esc(i.completion_date)}</span>`,(i.tools_used||[]).length&&`<span>Tools: ${esc(i.tools_used.join(', '))}</span>`].filter(Boolean).join('');
+    document.getElementById('pfmDesc').innerHTML=esc(i.description||'').split(/\n\s*\n/).map(p=>`<p>${p}</p>`).join('');
+    document.getElementById('pfmTags').innerHTML=(i.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('');
+    const gal=document.getElementById('pfmGal'); gal.innerHTML=`<img src="${esc(i.image_url||i.thumbnail_url)}" alt="${esc(i.title)}">`;
+    document.getElementById('pfModal').classList.add('open'); document.body.style.overflow='hidden';
+    try{ const g=await sbq(`portfolio_gallery?select=url,type,alt_text&portfolio_item_id=eq.${id}&order=order_index`);
+      const imgs=g.filter(x=>x.type==='image'&&x.url);
+      if(imgs.length>1) gal.innerHTML=imgs.map(x=>`<img src="${esc(x.url)}" alt="${esc(x.alt_text||i.title)}" loading="lazy">`).join('');
+    }catch(e){}
+  }
+  function closePf(){ document.getElementById('pfModal').classList.remove('open'); document.body.style.overflow='' }
+  document.getElementById('pfModal').addEventListener('click',e=>{ if(e.target.id==='pfModal') closePf() });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closePf() });
+  loadPf();
 </script>
 </body>
 </html>
